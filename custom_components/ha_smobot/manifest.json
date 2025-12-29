@@ -1,0 +1,18 @@
+{
+  "codeowners": ["@carlsonbj2"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/carlsonbj2/ha-smobot",
+    "issue_tracker": "https://github.com/carlsonbj2/ha-smobot/issues",
+  "domain": "smobot",
+  "iot_class": "local_polling",
+  "name": "SMOBOT",
+  "requirements": ["smobot@git+https://github.com/carlsonbj2/smobot.git"],
+  "version": "0.1.0",
+  "dhcp": [
+    {
+      "hostname": "SMOBOT*",
+      "macaddress": "ac0bfb*"
+    }
+  ]
+}
