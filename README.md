@@ -20,6 +20,14 @@ This integration supports control of SMOBOT locally only, support for the cloud 
 | `sensor` | Food probes, PID calculations, damper position                         |
 | `climate`       | Controls grill temperature                                      |
 
+## Known Issues
+
+- The API doesn't give any way to determine if temperature readings are reported in Celsius or Fahrenheit, with a change made on the unit itself being the only way to set modes (that I can find).  The SMOBOT itself will allow you to set a 800C setpoint via the API which may be dangerous in some conditions.
+
+## Usage
+
+- Temperature setpoint control and readback of most sensors is only enabled when SOMBOT is in its active mode.  Otherwise control is locked out.  Remote start and shutdown is not supported.
+
 ## Installation
 
 ### HACS

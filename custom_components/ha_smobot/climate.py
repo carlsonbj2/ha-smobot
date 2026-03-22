@@ -35,10 +35,8 @@ async def async_setup_entry(
 class GrillClimate(BaseEntity, ClimateEntity):
     """SMOBOT climate class for the grill."""
 
-    _attr_hvac_modes = [HVACMode.HEAT, HVACMode.OFF]
-    _attr_supported_features = (
-        ClimateEntityFeature.TARGET_TEMPERATURE | ClimateEntityFeature.TURN_OFF
-    )
+    _attr_hvac_modes = [HVACMode.HEAT, HVACMode.AUTO]
+    _attr_supported_features = ClimateEntityFeature.TARGET_TEMPERATURE
 
     def __init__(
         self,
@@ -89,7 +87,8 @@ class GrillClimate(BaseEntity, ClimateEntity):
     @property
     def target_temperature(self) -> float | None:
         if data := self.coordinator.data:
-            return float(data.setpoint)
+            if data.setpoint:
+                return float(data.setpoint)
         return None
 
     async def async_set_temperature(self, **kwargs) -> None:
@@ -98,16 +97,11 @@ class GrillClimate(BaseEntity, ClimateEntity):
         await self.coordinator.api.post_setpoint(temp)
 
     async def async_turn_off(self) -> None:
-        """Turn off the grill."""
-        # await self.coordinator.api.turn_grill_off()
-        await self.async_set_temperature(temperature=self.coordinator.api.MIN_SETPOINT)
+        return None
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         """Set the HVAC mode."""
-        if hvac_mode == HVACMode.OFF:
-            await self.async_turn_off()
-        elif hvac_mode == HVACMode.HEAT:
-            LOGGER.warn("For safety reasons, the grill cannot be turned on remotely.")
+        return None
 
     @property
     def hvac_mode(self) -> HVACMode | None:
@@ -115,21 +109,15 @@ class GrillClimate(BaseEntity, ClimateEntity):
             if data.state == DeviceState.ACTIVE:
                 return HVACMode.HEAT
             else:
-                return HVACMode.OFF
+                return HVACMode.AUTO
         return None
 
     @property
     def hvac_action(self) -> HVACAction | None:
-        return HVACAction.HEATING
-        # if data := self.coordinator.data:
-        #     if data.get("hotState", False):
-        #         return HVACAction.HEATING
-        #     elif not data.get("moduleIsOn", False) and data.get("fanState", False):
-        #         return HVACAction.COOLING
-        #     elif data.get("fanState", False):
-        #         return HVACAction.FAN
-        #     elif not data.get("moduleIsOn", False):
-        #         return HVACAction.OFF
-        #     else:
-        #         return HVACAction.IDLE
+        if data := self.coordinator.data:
+            if data.state == DeviceState.ACTIVE:
+                return HVACAction.HEATING
+            else:
+                return HVACAction.IDLE
+
         return None

@@ -57,16 +57,16 @@ DAMPER_ENTITY_DESCRIPTION = DamperSensorEntityDescription(
 class PIDSensorEntityDescription(SensorEntityDescription):
     """Describe PID computed parameters for SMOBOT"""
 
-    key: Literal["p", "i", "d"]
+    key: Literal["pid_p", "pid_i", "pid_d"]
     device_class: SensorDeviceClass | None = None
     state_class: SensorStateClass = SensorStateClass.MEASUREMENT
     icon: str = "mdi:calculator-variant"
 
 
 PID_ENTITY_DESCRIPTIONS = (
-    PIDSensorEntityDescription(key="p", name="Proportional"),
-    PIDSensorEntityDescription(key="i", name="Integral"),
-    PIDSensorEntityDescription(key="d", name="Derivative"),
+    PIDSensorEntityDescription(key="pid_p", name="Proportional"),
+    PIDSensorEntityDescription(key="pid_i", name="Integral"),
+    PIDSensorEntityDescription(key="pid_d", name="Derivative"),
 )
 
 type SBSensorEntityDescription = (
@@ -114,7 +114,7 @@ class BaseSensorEntity(BaseEntity, SensorEntity):
     def native_value(self) -> int | None:
         """Return the native value of the sensor."""
         if data := self.coordinator.data:
-            return data.get(self.entity_description.key)
+            return getattr(data, self.entity_description.key)
         return None
 
 

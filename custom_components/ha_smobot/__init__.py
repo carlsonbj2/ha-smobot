@@ -32,7 +32,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     device_info = DeviceInfo(
         identifiers={(DOMAIN, DOMAIN)},
-        name="SmoBot",
+        name="SMOBOT",
         model="SMOBOT",
         manufacturer=MANUFACTURER,
     )
